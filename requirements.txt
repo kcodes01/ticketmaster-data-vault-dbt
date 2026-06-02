@@ -1,0 +1,6 @@
+requests
+pandas
+python-dotenv
+dbt-core
+dbt-duckdb
+psycopg2-binary

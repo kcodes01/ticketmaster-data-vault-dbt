@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: fact_events
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('hub_event')
+              field: event_id

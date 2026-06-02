@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.venv1/
+
+# Environment / secrets
+.env
+.env.*
+
+# dbt local artifacts
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Airflow / local logs
+logs/
+
+# Local dbt profile overrides
+.dbt/
+
+# IDE
+.vscode/
+.idea/

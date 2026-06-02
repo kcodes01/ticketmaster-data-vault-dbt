@@ -1,0 +1,58 @@
+version: "3.9"
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: ticketmaster-postgres
+    environment:
+      POSTGRES_USER: ticketmaster_user
+      POSTGRES_PASSWORD: ticketmaster_pass
+      POSTGRES_DB: ticketmaster_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: ticketmaster-app
+    volumes:
+      - .:/app
+    working_dir: /app
+    depends_on:
+      - postgres
+    environment:
+      DB_HOST: postgres
+      DB_NAME: ticketmaster_db
+      DB_USER: ticketmaster_user
+      DB_PASSWORD: ticketmaster_pass
+      TICKETMASTER_API_KEY: ${TICKETMASTER_API_KEY}
+    command: tail -f /dev/null
+
+  airflow:
+    image: apache/airflow:2.9.3
+    container_name: airflow
+    depends_on:
+      - postgres
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://ticketmaster_user:ticketmaster_pass@postgres:5432/ticketmaster_db
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
+      - ./dbt:/opt/airflow/dbt
+      - ./.dbt:/home/airflow/.dbt
+    ports:
+      - "8080:8080"
+    command: >
+      bash -c "
+      pip install --no-cache-dir dbt-core==1.11.11 dbt-postgres==1.10.0 &&
+      airflow db migrate &&
+      airflow users create --username admin --password admin --firstname admin --lastname user --role Admin --email admin@example.com || true &&
+      airflow webserver & airflow scheduler
+      "
+
+volumes:
+  pgdata:

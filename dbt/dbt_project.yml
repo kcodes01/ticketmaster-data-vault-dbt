@@ -1,0 +1,13 @@
+name: "ticketmaster_dbt"
+version: "1.0.0"
+
+profile: "ticketmaster_dbt"
+
+model-paths: ["models"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  ticketmaster_dbt:
+    +materialized: view

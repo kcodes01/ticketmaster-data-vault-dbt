@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: hub_event
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique

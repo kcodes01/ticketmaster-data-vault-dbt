@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: sat_event_details
+    columns:
+      - name: event_id
+        tests:
+          - not_null
